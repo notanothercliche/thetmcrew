@@ -1,0 +1,32 @@
+<?php
+/**
+ * Template Name: Page (Default)
+ * Description: Page template with Sidebar on the left side.
+ *
+ */
+
+get_header();
+
+the_post();?>
+	<div class="container">
+		<div id="post-<?php the_ID(); ?>" <?php post_class( 'content' ); ?>>
+			<h1 class="entry-title"><?php the_title(); ?></h1>
+			<?php
+				the_content();
+
+				wp_link_pages(
+					array(
+						'before'   => '<nav class="page-links" aria-label="' . esc_attr__( 'Page', 'the-tm-crew' ) . '">',
+						'after'    => '</nav>',
+						'pagelink' => esc_html__( 'Page %', 'the-tm-crew' ),
+					)
+				);
+				edit_post_link(
+					esc_attr__( 'Edit', 'the-tm-crew' ),
+					'<span class="edit-link">',
+					'</span>'
+				);
+			?>
+		</div><!-- /#post-<?php the_ID(); ?> -->
+	</div><!-- container -->
+<?php get_footer();

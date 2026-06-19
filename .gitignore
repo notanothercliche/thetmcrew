@@ -1,0 +1,13 @@
+cat > .gitignore <<'EOF'
+.env
+*.sql
+*.log
+*.zip
+.DS_Store
+node_modules/
+vendor/
+wp-config.php
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+EOF

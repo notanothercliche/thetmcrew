@@ -1,0 +1,11 @@
+cat > .cpanel.yml <<'EOF'
+---
+deployment:
+  tasks:
+    - export PLUGINPATH=/home/tmcrew/public_html/wp-content/plugins/the-tm-crew/
+    - export THEMEPATH=/home/tmcrew/public_html/wp-content/themes/the-tm-crew/
+    - /bin/mkdir -p $PLUGINPATH
+    - /bin/mkdir -p $THEMEPATH
+    - /bin/cp -a plugins/the-tm-crew/. $PLUGINPATH
+    - /bin/cp -a themes/the-tm-crew/. $THEMEPATH
+EOF
